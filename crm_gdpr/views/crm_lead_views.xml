@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_gdpr" model="ir.ui.view">
+        <field name="name">crm.lead.form.gdpr</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="GDPR" name="gdpr">
+                    <group>
+                        <group name="gdpr_processing">
+                            <field name="gdpr_inventory_id"/>
+                            <field name="gdpr_uncovered" invisible="1"/>
+                        </group>
+                        <group name="gdpr_art14">
+                            <field name="art14_informed"/>
+                            <field name="art14_informed_date"
+                                   invisible="not art14_informed"/>
+                            <field name="art14_deadline"/>
+                            <field name="art14_overdue"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="not gdpr_uncovered">
+                        This lead holds personal data but no GDPR inventory covers
+                        it. The gap is reported to the GDPR officer; it does not
+                        block you from working the lead.
+                    </div>
+                    <div class="alert alert-danger" role="alert"
+                         invisible="not art14_overdue">
+                        The person has not been informed within one month, as
+                        Article 14(3) requires when the data did not come from
+                        her. Inform her, or record why it does not apply.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_list_gdpr" model="ir.ui.view">
+        <field name="name">crm.lead.list.gdpr</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+        <field name="arch" type="xml">
+            <field name="contact_name" position="after">
+                <field name="gdpr_inventory_id" optional="hide"/>
+                <field name="art14_overdue" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_search_gdpr" model="ir.ui.view">
+        <field name="name">crm.lead.search.gdpr</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_leads_filter"/>
+        <field name="arch" type="xml">
+            <filter name="filter_date_closed" position="before">
+                <separator/>
+                <filter name="gdpr_uncovered" string="No Covering Inventory"
+                        domain="[('gdpr_uncovered', '=', True)]"/>
+                <filter name="art14_overdue" string="Art. 14 Overdue"
+                        domain="[('art14_overdue', '=', True)]"/>
+                <filter name="art14_not_informed" string="Not Informed (Art. 14)"
+                        domain="[('art14_informed', '=', False)]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

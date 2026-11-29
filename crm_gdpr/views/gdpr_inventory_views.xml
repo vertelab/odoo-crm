@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gdpr_inventory_form_crm" model="ir.ui.view">
+        <field name="name">gdpr.inventory.form.crm</field>
+        <field name="model">gdpr.inventory</field>
+        <field name="inherit_id" ref="gdpr_inventory.view_gdpr_inventory_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='buttons']" position="inside">
+                <button class="oe_inline oe_stat_button" name="action_view_leads"
+                        type="object" icon="fa-star" invisible="not lead_count">
+                    <field string="Leads" name="lead_count" widget="statinfo"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='article_30']" position="after">
+                <page string="Leads" name="crm_leads">
+                    <group>
+                        <group>
+                            <field name="lead_count"/>
+                            <field name="overdue_lead_count"/>
+                        </group>
+                        <group>
+                            <button name="action_view_uncovered_leads" type="object"
+                                    string="Leads Without a Covering Inventory"
+                                    class="btn-link"/>
+                            <button name="action_view_overdue_leads" type="object"
+                                    string="Leads Overdue for Article 14"
+                                    class="btn-link"/>
+                        </group>
+                    </group>
+                    <separator string="Legitimate Interest (Art. 6(1)(f))"/>
+                    <field name="legitimate_interest_assessment"
+                           placeholder="Our interest, the data subject's rights, and why ours prevails"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
