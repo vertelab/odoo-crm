@@ -158,7 +158,7 @@
                         </header>
                         <sheet>
                             <div class="oe_button_box d-flex justify-content-end" name="button_box">
-                                <button class="oe_inline oe_stat_button" type="action" icon="fa-dropbox" name="%(action_crm_campaign_object_view)d" context="{'search_default_campaign_id': active_id}">
+                                <button class="oe_inline oe_stat_button" type="action" icon="fa-dropbox" name="%(action_crm_campaign_object_view)d" context="{'search_default_campaign_id': id}">
                                     <field string="Objects" name="object_count" widget="statinfo"/>
                                 </button>
                             </div>
