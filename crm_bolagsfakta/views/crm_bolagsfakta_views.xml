@@ -1,0 +1,75 @@
+<odoo>
+    <data>
+
+        <record id="crm_iap_lead_mining_request_form" model="ir.ui.view">
+            <field name="name">crm.allabolag.mining.request.form</field>
+            <field name="model">crm.bolagsfakta</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_submit" type="object" string="Submit" class="oe_highlight" />
+                        <button name="check_leads_count" type="object" string="Check Leads Count" class="oe_highlight" />
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" type="object" name="get_leads" icon="fa-handshake-o">
+                                <field string="Leads" name="leads_count" widget="statinfo"/>
+                            </button>
+                        </div>
+                        <h2>What do you need ?</h2>
+                        <group>
+                            <group>
+                                <field name="name" />
+                                <field name="municipality_ids" widget="many2many_tags" />
+                                <field name="industry" />
+                                <field name="number_of_result" />
+                                <field name="turn_over" />
+                                <field name="number_of_employees" />
+                                <field name="state" invisible="1" />
+                            </group>
+                        </group>
+
+                        <group name="requests_for_allabolag">
+                            <group string="Metadata to save on leads" name="metadata" priority="2">
+                                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}" ttrs="{'readonly':[('state', '!=' , 'draft')]}"/>
+                                <field name="type" readonly="state != 'draft'"  />
+                                <field name="user_id" readonly="state != 'draft'"  />
+                                <field name="team_id" readonly="state != 'draft'"  />
+                                <field name="description" readonly="state != 'draft'"  />
+                                <field name="campaign_id" readonly="state != 'draft'"  />
+                                <field name="source_id" readonly="state != 'draft'"  />
+                                <field name="medium_id" readonly="state != 'draft'" />
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" />
+                        <field name="activity_ids" />
+                        <field name="message_ids" options="{'post_refresh': 'recipients'}" />
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="crm_allabolag_mining_request_tree" model="ir.ui.view">
+            <field name="name">crm.allabolag.mining.tree</field>
+            <field name="model">crm.bolagsfakta</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="municipality_ids" widget="many2many_tags" />
+                    <field name="industry" />
+                </list>
+            </field>
+        </record>
+
+        <record id="crm_allabolag_mining_request_action" model="ir.actions.act_window">
+            <field name="name">Lead Mining Requests</field>
+            <field name="res_model">crm.bolagsfakta</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="crm_menu_lead_generation" name="Lead Generation" parent="crm.crm_menu_sales" sequence="20" />
+        <menuitem id="crm_allabolag_mining_request_menu_action" action="crm_allabolag_mining_request_action" parent="crm_menu_lead_generation" sequence="0" />
+    </data>
+</odoo>
