@@ -23,7 +23,6 @@ crm_builtwith/models/crm_lead.py
 crm_builtwith/static/description/index.html
 crm_builtwith/views/crm_lead_views.xml
 crm_campaign_addons/crm.py
-crm_campaign_addons/crm_view.xml
 crm_campaign_addons/security/ir.access.csv
 crm_campaign_addons/security/ir.model.access.csv
 crm_campaign_addons/static/description/index.html
