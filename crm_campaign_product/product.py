@@ -61,13 +61,12 @@ class ProductTemplate(models.Model):
 class ProductProduct(models.Model):
     _inherit = 'product.product'
 
-    # campaign_ids ärvs från product.template (2026-10-20).
-    # Fältet deklarerades tidigare på BÅDA modellerna med samma
-    # relation/column1/column2, vilket Odoo 18 vägrar:
+    # campaign_ids is NOT redeclared here. product.product inherits
+    # product.template through _inherits, so the field is already on the model.
+    # Redeclaring it with the same relation and columns is rejected outright:
     #   TypeError: Many2many fields product.product.campaign_ids and
     #   product.template.campaign_ids use the same table and columns
-    # product.product ärver automatiskt product.template-fält via
-    # _inherits, så ingen egen deklaration behövs.
+    # That applies on every edition, so there is nothing edition-specific here.
 
 
 class CrmCampaignObject(models.Model):

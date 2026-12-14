@@ -41,7 +41,6 @@ crm_builtwith/models/crm_lead.py
 crm_builtwith/static/description/index.html
 crm_builtwith/views/crm_lead_views.xml
 crm_campaign_addons/crm.py
-crm_campaign_addons/crm_view.xml
 crm_campaign_addons/security/ir.model.access.csv
 crm_campaign_addons/static/description/index.html
 crm_campaign_addons/views/crm_campaign_views.xml
@@ -52,7 +51,6 @@ crm_campaign_phase/views/crm_campaign_phase_views.xml
 crm_campaign_phase/views/crm_view.xml
 crm_campaign_phase_default_variant/crm.py
 crm_campaign_phase_default_variant/static/description/index.html
-crm_campaign_product/product.py
 crm_campaign_product/security/ir.model.access.csv
 crm_campaign_product/static/description/index.html
 crm_campaign_product/views/crm_campaign_product_views.xml
