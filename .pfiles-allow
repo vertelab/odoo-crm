@@ -15,7 +15,6 @@ crm_bolagsfakta/security/ir.access.csv
 crm_bolagsfakta/security/ir.model.access.csv
 crm_bolagsfakta/static/description/index.html
 crm_bolagsfakta/views/crm_bolagsfakta_views.xml
-crm_bolagsfakta/views/crm_view.xml
 crm_bolagsfakta/views/res_kommun_view.xml
 crm_bolagsfakta/views/res_partner_view.xml
 crm_bolagsfakta/wizard/crm_create_bolagsfakta_wizard.py

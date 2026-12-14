@@ -84,8 +84,17 @@
         <field name="arch" type="xml">
             <search string="Object Campaign">
                 <field name="campaign_id"/>
-                <!-- #if VERSION <= "19.0" -->
+                <!-- #if VERSION <= "18.0" -->
                 <group expand="1" string="Group By">
+                    <filter name="group_by_campaign" context="{'group_by': 'campaign_id'}" string="Campaign"/>
+                    <filter name="group_by_object" context="{'group_by': 'object_id'}" string="Object"/>
+                </group>
+                <!-- #else -->
+                <!-- 19.0 validates search views against common.rng's group
+                     definition, which allows neither @expand nor @string (18.0
+                     allowed both). Odoo 19's own search views use a bare
+                     <group>; the filters below are the group-by entries. -->
+                <group>
                     <filter name="group_by_campaign" context="{'group_by': 'campaign_id'}" string="Campaign"/>
                     <filter name="group_by_object" context="{'group_by': 'object_id'}" string="Object"/>
                 </group>
@@ -179,6 +188,11 @@
         </field>
     </record>
 
+    <!-- 'gantt' is not an Odoo core view type: it is added by web_gantt_ce,
+         which this module therefore depends on (see __manifest__.p.py). Odoo
+         derives the type from the tag itself in ir_ui_view.create, so an
+         <gantt> tag on an edition without that module fails the whole module
+         with "Invalid view type: 'gantt'". That is what happened on 20.0. -->
     <record id="crm_tracking_campaign_gantt" model="ir.ui.view">
         <field name="name">crm.tracking.campaign.gantt</field>
         <field name="model">crm.tracking.campaign</field>
@@ -194,8 +208,14 @@
             <search string="CRM Tracking Campaign">
                 <field name="name" string="Name"
                        filter_domain="[('display_name','ilike',self)]"/>
-                <!-- #if VERSION <= "19.0" -->
+                <!-- #if VERSION <= "18.0" -->
                 <group expand="1" string="Group By">
+                    <filter name="group_by_object_ids" context="{'group_by': 'object_ids'}" string="Object"/>
+                </group>
+                <!-- #else -->
+                <!-- See the note on the search view above: neither @expand nor
+                     @string is in the 19.0+ search schema. -->
+                <group>
                     <filter name="group_by_object_ids" context="{'group_by': 'object_ids'}" string="Object"/>
                 </group>
                 <!-- #endif -->
