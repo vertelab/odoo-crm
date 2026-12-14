@@ -62,6 +62,5 @@ crm_fetchmail/models/crm_lead.py
 crm_fetchmail/static/description/index.html
 crm_fetchmail/views/crm_lead_views.xml
 crm_lead_created_on/static/description/index.html
-crm_lead_created_on/views/crm_lead_views.xml
 crm_monitor/security/ir.model.access.csv
 crm_monitor/static/description/index.html
