@@ -1,8 +1,9 @@
 # odoo-crm — gren 19.0
 
-> **Denna gren är avsiktligt tom.** Modulerna är INTE portade till Odoo 19.
-> Grenen finns så att dev-miljöer (`hansolo19`) kan klona den utan att falla,
-> men den påstår ingenting om att koden är portad.
+> **Portad från 20.0, 2026-12-14.** Grenen var tidigare tom (manifest och vyer
+> utan källkod). Nu är den fylld från 20.0-baslinjen och grindarna är gröna.
+>
+> Portade: **15 moduler**, samma uppsättning som 20.0.
 
 ## Baseline
 
@@ -32,9 +33,21 @@
 
 ## Blockerare
 
-✅ Inga externa beroenden saknas i Odoo 19-kärnan eller OCA 19.0.
+Inga beroenden saknas i Odoo 19-kärnan. Fem moduler kräver dock moduler från
+**andra repon** som inte är porterade till 19.0 än — CI rapporterar dem som
+miljöfel (ENV), inte som trasiga moduler:
 
-Modulerna kan troligen portas utan att vänta på externa bidrag.
+| Modul | Saknar |
+|---|---|
+| `crm_ai`, `crm_enrich_crawlai` | `web_pwa_customize` (i `odoo-web`; `web_pwa_push` beror på den) |
+| `crm_allabolag` | pip-paketet `allabolag` (i `partner_allabolag`) |
+| `crm_builtwith` | pip-paketet `builtwith` (i `partner_builtwith`) |
+| `crm_campaign_phase`, `crm_campaign_phase_default_variant` | `website_crm_campaign` |
+
+De övriga **tio modulerna installerar** i Odoo 19.0.
+
+**De fem 18.0-only-modulerna är medvetet inte portade:** `crm_campaign_vrtl`,
+`crm_gdpr`, `crm_sni`, `crm_website_campaign`, `linkedin_contacts`.
 
 ## Nästa steg
 
