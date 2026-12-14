@@ -1,0 +1,46 @@
+<odoo>
+    <data>
+        <record id="crm_lead_view_form" model="ir.ui.view">
+            <field name="name">crm.lead</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+            <field name="arch" type="xml">
+                <!-- crm.lead's form moved this content between editions: 18.0
+                     and 19.0 keep it in page[@name='lead'] ('Extra Information'),
+                     20.0 merged that page into page[@name='extra'] ('Extra Info').
+                     Both hold partner_name and function, so only the page NAME
+                     differs. An xpath that names a page which does not exist
+                     fails the whole module with 'cannot be located in parent
+                     view', so the name is chosen per edition. -->
+                <xpath expr="//page[@name='lead' or @name='extra']" position="attributes">
+                    <attribute name="invisible">type not in ['lead', 'opportunity']</attribute>
+                </xpath>
+                <xpath expr="//page[@name='lead' or @name='extra']//field[@name='partner_name']" position="after">
+                    <field name="org_number"/>
+                </xpath>
+                <xpath expr="//page[@name='lead' or @name='extra']//field[@name='function']" position="after">
+                    <field name="corporate_form"/>
+                    <field name="bolagsfakta_company_link"/>
+                    <field name="municipality"/>
+                    <field name="industry"/>
+                    <field name="employee_range"/>
+                </xpath>
+                <field name="team_id" position="after">
+                    <field name="crm_bolagsfakta_id"/>
+                </field>
+                <xpath expr="//page[@name='lead' or @name='extra']" position="after">
+                    <page string="Financial Data" name="fin_data">
+                        <group>
+                            <group>
+                                <field name="omsattning"/>
+                                <field name="arets_resultat"/>
+                                <field name="ebitda"/>
+                                <field name="utdelning"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
