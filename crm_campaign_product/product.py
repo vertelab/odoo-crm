@@ -61,11 +61,12 @@ class ProductTemplate(models.Model):
 class ProductProduct(models.Model):
     _inherit = 'product.product'
 
-    # product.product inherits product.template, so the field is already there.
+    # campaign_ids is NOT redeclared here. product.product inherits
+    # product.template through _inherits, so the field is already on the model.
     # Redeclaring it with the same relation and columns is rejected outright:
-    # "Many2many fields product.product.campaign_ids and
-    #  product.template.campaign_ids use the same table and columns".
-    campaign_ids = fields.Many2many(related='product_tmpl_id.campaign_ids')
+    #   TypeError: Many2many fields product.product.campaign_ids and
+    #   product.template.campaign_ids use the same table and columns
+    # That applies on every edition, so there is nothing edition-specific here.
 
 
 class CrmCampaignObject(models.Model):
