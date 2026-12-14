@@ -157,12 +157,16 @@
                 <filter name="type_is_opportunity" string="Opportunities" domain="[('type', '=', 'opportunity')]" />
                 <filter string="My Requests" name="assigned_to_me" domain="[('user_id', '=', uid)]" help="Requests that are assigned to me" />
                 <separator />
-                <!-- #if VERSION >= "20.0" -->
-                <!-- Odoo 20:s RelaxNG-schema for search-vyer har ingen
-                     <group>-element; group by-filtren star direkt under
-                     <search>, avdelade med <separator/>. -->
-                <!-- #else -->
+                <!-- #if VERSION <= "18.0" -->
+                <!-- 18.0 allows @expand and @string on the search <group>. -->
                 <group expand="0" string="Group By">
+                <!-- #else -->
+                <!-- From 19.0 the search view is validated against
+                     common.rng's group definition, which allows neither
+                     @expand nor @string. Odoo 19's and 20's own search views
+                     use a bare <group>; the filters inside are the group-by
+                     entries. -->
+                <group>
                 <!-- #endif -->
                     <filter string="Type" name="groupby_lead_type" domain="[]" context="{'group_by':'type'}" />
                     <filter string="Sales Team" name="groupby_team_id" domain="[]" context="{'group_by':'team_id'}" />
@@ -170,9 +174,7 @@
                     <filter string="Campaign" name="groupby_campaign_id" domain="[]" context="{'group_by':'campaign_id'}" />
                     <filter string="Industry" name="groupby_industry" domain="[]" context="{'group_by':'industry'}" />
                     <filter string="Industry Request Type" name="groupby_industry_xv" domain="[]" context="{'group_by':'industry_xv'}" />
-                <!-- #if VERSION <= "19.0" -->
                 </group>
-                <!-- #endif -->
             </search>
         </field>
     </record>
