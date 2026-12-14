@@ -47,7 +47,7 @@ website_crm_campaign
     'license': 'AGPL-3',
     'website': 'https://vertel.se/apps/odoo-crm/crm_website_campaign',
     'images': ['static/description/banner.png'], # 560x280 px.
-    'depends': ['website_sale', 'sale_crm', 'crm_campaign_product'],
+    'depends': ['website_sale', 'sale_crm', 'crm_campaign_product', 'crm_campaign_vrtl'],
     'data': [
         'views/campaign_view.xml',
     ],
