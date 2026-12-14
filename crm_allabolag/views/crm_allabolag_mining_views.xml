@@ -131,7 +131,12 @@
                 <filter name="type_is_opportunity" string="Opportunities" domain="[('type', '=', 'opportunity')]" />
                 <filter string="My Requests" name="assigned_to_me" domain="[('user_id', '=', uid)]" help="Requests that are assigned to me" />
                 <separator />
-                <group expand="0" string="Group By">
+                <!-- From 19.0 the search view is validated against
+                     common.rng's group definition, which allows neither
+                     @expand nor @string. Odoo 19's and 20's own search views
+                     use a bare <group>; the filters inside are the group-by
+                     entries. -->
+                <group>
                     <filter string="Type" name="groupby_lead_type" domain="[]" context="{'group_by':'type'}" />
                     <filter string="Sales Team" name="groupby_team_id" domain="[]" context="{'group_by':'team_id'}" />
                     <filter string="Salesperson" name="groupby_user_id" domain="[]" context="{'group_by':'user_id'}" />
