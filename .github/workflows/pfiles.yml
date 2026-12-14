@@ -2,7 +2,7 @@ name: pfiles
 
 # The gate is central: vertelab/pfiles-ci. See its README.
 # Only what is genuinely repo-specific stays here: .pfiles-ci and .pfiles-allow.
-# Pinned to v1 -- move the tag in pfiles-ci to reach every repo.
+# Pinned to v6 -- move the tag in pfiles-ci to reach every repo.
 
 on:
   push:
@@ -14,6 +14,6 @@ permissions:
 
 jobs:
   pfiles:
-    uses: vertelab/pfiles-ci/.github/workflows/pfiles.yml@v5
+    uses: vertelab/pfiles-ci/.github/workflows/pfiles.yml@v6
     permissions:
       contents: read
