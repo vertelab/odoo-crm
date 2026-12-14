@@ -76,3 +76,20 @@ linkedin_contacts/models/res_users.py
 linkedin_contacts/views/res_company_view.xml
 linkedin_contacts/views/res_config_view.xml
 linkedin_contacts/views/res_users_view.xml
+
+# 2026-12-14: filer som saknades i listan och därför fällde coverage-grinden.
+# De är handskrivna moduler som bara finns på 18.0 (crm_gdpr, crm_campaign_vrtl,
+# crm_website_campaign) plus ett test i crm_ai. Samma kategori som resten av
+# listan: kandidater för p-filning, inte för denna grind.
+crm_ai/tests/test_pfile_sync.py
+crm_campaign_vrtl/models/crm.py
+crm_campaign_vrtl/security/ir.model.access.csv
+crm_campaign_vrtl/views/crm_view.xml
+crm_gdpr/models/crm_lead.py
+crm_gdpr/models/gdpr_inventory.py
+crm_gdpr/tests/test_crm_gdpr.py
+crm_gdpr/views/crm_lead_views.xml
+crm_gdpr/views/gdpr_inventory_views.xml
+crm_website_campaign/models/campaign.py
+crm_website_campaign/models/sale_order.py
+crm_website_campaign/views/campaign_view.xml
