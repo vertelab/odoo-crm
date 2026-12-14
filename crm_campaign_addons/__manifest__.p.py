@@ -19,7 +19,7 @@ CRM Campaign
     'author': 'Vertel Sverige AB',
     'website': 'https://vertel.se/apps/odoo-crm/crm_campaign_addons',
     'license': 'AGPL-3',
-    'depends': ['crm'],
+    'depends': ['crm', 'web_gantt_ce'],
     'data': [
         # #if VERSION >= "20.0"
         'security/ir.access.csv',
