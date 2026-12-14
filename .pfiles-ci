@@ -19,3 +19,10 @@
 
 pfiles-ci: 1
 editions: 18.0 19.0 20.0
+
+# Repositories the modules depend on, beyond odoo-base (which the workflow
+# always fetches). web_gantt_ce lives in odoo-web: it is what adds the 'gantt'
+# view type that crm_campaign_addons uses, so without this repo the module is
+# 'uninstallable' for a reason that is not the module's -- and CI correctly
+# reports that as an ENV error, not a defect.
+deps: odoo-web
