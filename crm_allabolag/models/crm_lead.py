@@ -1,8 +1,9 @@
 from odoo import models, fields
-from .constants import (
-    SNI_MAIN, MINING_CORPORATE_FORM,
-    MINING_KOMMUN, MINING_INDUSTRY_XV, MINING_LAN
-)
+
+# No constants imported here: the `selection=` arguments were removed from
+# the `mining_*` fields below. They are `related=` fields, so Odoo takes the
+# selection from the source field and logged "selection attribute will be
+# ignored as the field is related" on every registry load.
 
 
 class CRMLead(models.Model):
@@ -21,36 +22,35 @@ class CRMLead(models.Model):
     linkTo = fields.Char(string='Link', help="Link to Allabolag")
 
     mining_corporate_form = fields.Selection(
-        selection=MINING_CORPORATE_FORM,
         string="Company form",
         related="mining_id.corporate_form",
         readonly=True,
         store=True,
     )
     mining_industry = fields.Selection(
-        selection=SNI_MAIN,
         string="industry",
         related="mining_id.industry",
         readonly=True,
         store=True,
     )
     mining_industry_xv = fields.Selection(
-        selection=MINING_INDUSTRY_XV,
         string="industry",
         related="mining_id.industry_xv",
         readonly=True,
         store=True,
     )
     mining_lan = fields.Selection(
-        selection=MINING_LAN,
         string="County",
         related="mining_id.lan",
         readonly=True,
         store=True,
     )
     mining_kommun = fields.Selection(
-        selection=MINING_KOMMUN,
-        string="Municipality",
+        # "Municipality" krockar med crm_bolagsfakta.municipality (en
+        # Many2one till res.kommun) — Odoo varnar "Two fields ... have the
+        # same label". De är olika saker: en selection-nyckel från Allabolag
+        # respektive en koppling till kommunregistret.
+        string="Municipality (Allabolag)",
         related="mining_id.kommun",
         readonly=True,
         store=True,
